@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Payment Page</title>
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <header id="header" class="d-flex align-items-center">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo"><img src="assets/img/44.png" alt=""></a>
+      <nav id="navbar" class="navbar">
+        <ul>
+          <li><a class="nav-link scrollto" href="index.html">Home</a></li>
+          <li><a class="nav-linkcart" href="#"><i class="bi bi-cart"></i><span id="cart-count"></span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="portfolio-details mt-5">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-6">
+            <img id="productImage" src="" alt="Product Image" class="img-fluid">
+          </div>
+
+          <div class="col-lg-6">
+            <div class="portfolio-info mb-3">
+              <h3 id="productName">Loading...</h3>
+              <h4 id="productPrice" class="text-success">Loading price...</h4>
+            </div>
+<!-- Delivery Details Section -->
+<div class="delivery-section mb-4">
+  <h5>Delivery Information</h5>
+  <div class="mb-3">
+    <label for="fullName" class="form-label">Full Name</label>
+    <input type="text" class="form-control" id="fullName" placeholder="Enter your full name" required>
+  </div>
+  <div class="mb-3">
+    <label for="phoneNumber" class="form-label">Phone Number</label>
+    <input type="tel" class="form-control" id="phoneNumber" placeholder="Enter your phone number" required>
+  </div>
+  
+  <div class="mb-3">
+    <label for="city" class="form-label">City</label>
+    <input type="text" class="form-control" id="city" placeholder="Enter your city" required>
+  </div>
+  <div class="mb-3">
+    <label for="address" class="form-label">Street Address</label>
+    <input type="text" class="form-control" id="address" placeholder="Enter street name and number" required>
+  </div>
+  <div class="mb-3">
+    <label for="apartment" class="form-label">Building/Apartment No.</label>
+    <input type="text" class="form-control" id="apartment" placeholder="e.g., Building 5, Apt 12" required>
+  </div>
+  <div class="mb-3">
+    <label for="notes" class="form-label">Additional Notes (optional)</label>
+    <textarea class="form-control" id="notes" rows="2" placeholder="e.g., call before arriving"></textarea>
+  </div>
+</div>
+
+            <!-- Payment Section -->
+            <div class="payment-section">
+              <h5>Select Payment Method:</h5>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="paymentMethod" value="bankak" id="bankak" checked>
+                <label class="form-check-label" for="bankak">Bankak</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="paymentMethod" value="fawry" id="fawry">
+                <label class="form-check-label" for="fawry">Fawry</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="paymentMethod" value="aman" id="aman">
+                <label class="form-check-label" for="aman">Aman</label>
+              </div>
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="radio" name="paymentMethod" value="cash" id="cash">
+                <label class="form-check-label" for="cash">Cash on Delivery</label>
+              </div>
+
+              <button id="confirmPaymentBtn" class="btn btn-primary">
+                Confirm Payment and Place Order
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="mt-5">
+    <div class="container text-center">
+      <p>&copy; 2025 Minan Market. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem('selectedProduct'));
+
+    if (data) {
+      document.getElementById('productName').textContent = data.name;
+      document.getElementById('productPrice').textContent = `${data.price} SDG`;
+      document.getElementById('productImage').src = data.image;
+
+      function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById('cart-count').textContent = count > 0 ? `(${count})` : '';
+      }
+
+      updateCartCount();
+
+      document.getElementById('confirmPaymentBtn').addEventListener('click', () => {
+        const selectedPayment = document.querySelector('input[name="paymentMethod"]:checked').value;
+        
+        alert(`Order placed successfully using ${selectedPayment.toUpperCase()}!`);
+        
+        // Optional: Clear cart or redirect
+        localStorage.removeItem('cart');
+        window.location.href = 'thankyou.html'; // Create this page optionally
+      });
+
+    } else {
+      alert('No product selected. Redirecting to homepage...');
+      window.location.href = 'index.html';
+    }
+  </script>
+
+</body>
+</html>

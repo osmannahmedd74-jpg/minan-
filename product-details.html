@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Product Details</title>
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <header id="header" class="d-flex align-items-center">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo"><img src="assets/img/44.png" alt=""></a>
+      <nav id="navbar" class="navbar">
+        <ul>
+          <li><a class="nav-link scrollto" href="index.html">Home</a></li>
+          <li><a class="nav-linkcart" href="./cart.html"><i class="bi bi-cart"></i><span id="cart-count"></span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="portfolio-details mt-5">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-6">
+            <div class="swiper portfolio-details-slider">
+              <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                  <img id="productImage" src="" alt="Product Image">
+                </div>
+              </div>
+              <div class="swiper-pagination"></div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="portfolio-info">
+              <h3 id="productName">Loading...</h3>
+              <ul>
+                <li><strong>Category:</strong> Clothes</li>
+                <li><strong>Size:</strong> Medium</li>
+                <li><strong>Date:</strong> July 2025</li>
+                <li><strong>URL:</strong> <a href="#">www.minanmarket.com</a></li>
+              </ul>
+            </div>
+            <div class="portfolio-description">
+              <p>This item is one of our best sellers. See more below.</p>
+              <h4 id="productPrice" class="text-success">Loading price...</h4>
+              <button id="addToCartBtn" class="btn btn-success mt-3">
+                <i class="bi bi-cart-plus"></i> Add to Cart
+              </button> <br>
+               <button id="addToCartBtn" class="btn btn-success mt-3">
+                <i class=""><a href="./form1/loginpage.html" style="color: white;">order now</a></i> 
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="mt-5">
+    <div class="container text-center">
+      <p>&copy; 2025 Minan Market. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <script>
+    const data = JSON.parse(localStorage.getItem('selectedProduct'));
+
+    if (data) {
+      document.getElementById('productName').textContent = data.name;
+      document.getElementById('productPrice').textContent = `${data.price}.`;
+      document.getElementById('productImage').src = data.image;
+
+      const product = {
+        id: data.id,
+        name: data.name,
+        price: data.price,
+        image: data.image,
+        quantity: 1
+      };
+
+      document.getElementById('addToCartBtn').addEventListener('click', () => {
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const existing = cart.find(item => item.id === product.id);
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push(product);
+        }
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartCount();
+        alert('Added to cart!');
+      });
+
+      function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById('cart-count').textContent = count > 0 ? `(${count})` : '';
+      }
+
+      updateCartCount();
+    } else {
+      alert('No product selected. Redirecting to homepage...');
+      window.location.href = 'index.html';
+    }
+  </script>
+
+</body>
+</html>

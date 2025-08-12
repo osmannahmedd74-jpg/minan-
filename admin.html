@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Minan Market</title>
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+
+<body>
+  <!-- ======= Header ======= -->
+  <header id="header" class="d-flex align-items-center">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo"><img src="assets/img/44.png" alt=""></a>
+      <nav id="navbar" class="navbar">
+        <ul>
+          <li><a class="nav-link scrollto" href="./logout.php">logout</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container mt-5">
+    <h2 class="mb-4">Admin Panel</h2>
+
+    <!-- Add/Edit Product Form -->
+    <div class="card mb-4">
+      <div class="card-body">
+        <h5 class="card-title">Add or Edit Product</h5>
+        <form id="productForm">
+  <input type="hidden" id="productId">
+
+  <div class="mb-3">
+    <label for="productName" class="form-label">Product Name</label>
+    <input type="text" class="form-control" id="productName" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="productPrice" class="form-label">Price</label>
+    <input type="text" class="form-control" id="productPrice" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="productImage" class="form-label">Image URL</label>
+    <input type="text" class="form-control" id="productImage" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="productCategory" class="form-label">Category</label>
+    <select class="form-select" id="productCategory" required>
+      <option value="clothes">Clothes</option>
+      <option value="groceries">Groceries</option>
+      <option value="electronics">Electronics</option>
+      <option value="kitchen">Kitchen</option>
+      <option value="furniture">Furniture</option>
+    </select>
+  </div>
+
+  <button type="submit" class="btn btn-success">Save Product</button>
+</form>
+
+      </div>
+    </div>
+
+    <!-- Product List -->
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Product List</h5>
+        <div class="table-responsive">
+          <table class="table table-bordered" id="productTable">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Products will be dynamically inserted here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer" class="mt-5">
+    <div class="container text-center">
+      <p>&copy; 2025 Minan Market. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('productForm');
+    const productTable = document.getElementById('productTable').querySelector('tbody');
+
+    function loadProducts() {
+      productTable.innerHTML = '';
+      const products = JSON.parse(localStorage.getItem('products')) || [];
+      products.forEach(product => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td><img src="${product.image}" alt="" width="60"></td>
+          <td>${product.name}</td>
+          <td>${product.price} SDG</td>
+          <td>
+            <button class="btn btn-sm btn-primary" onclick='editProduct("${product.id}")'>Edit</button>
+            <button class="btn btn-sm btn-danger ms-2" onclick='deleteProduct("${product.id}")'>Delete</button>
+          </td>
+        `;
+        productTable.appendChild(row);
+      });
+    }
+
+    function editProduct(id) {
+      const products = JSON.parse(localStorage.getItem('products')) || [];
+      const product = products.find(p => p.id === id);
+      if (product) {
+        document.getElementById('productId').value = product.id;
+        document.getElementById('productName').value = product.name;
+        document.getElementById('productPrice').value = product.price;
+        document.getElementById('productImage').value = product.image;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function deleteProduct(id) {
+      let products = JSON.parse(localStorage.getItem('products')) || [];
+      products = products.filter(p => p.id !== id);
+      localStorage.setItem('products', JSON.stringify(products));
+      loadProducts();
+    }
+
+    form.addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  const id = document.getElementById('productId').value || Date.now().toString();
+  const name = document.getElementById('productName').value;
+  const price = document.getElementById('productPrice').value;
+  const image = document.getElementById('productImage').value;
+  const category = document.getElementById('productCategory').value;
+
+  let products = JSON.parse(localStorage.getItem('products')) || [];
+  const existingIndex = products.findIndex(p => p.id === id);
+
+  const productData = { id, name, price, image, category };
+
+  if (existingIndex >= 0) {
+    products[existingIndex] = productData;
+  } else {
+    products.push(productData);
+  }
+
+  localStorage.setItem('products', JSON.stringify(products));
+  form.reset();
+  loadProducts();
+});
+
+
+    loadProducts();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Cart</title>
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <header id="header" class="d-flex align-items-center">
+    <div class="container d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo"><img src="assets/img/44.png" alt=""></a>
+      <nav id="navbar" class="navbar">
+        <ul>
+          <li><a class="nav-link scrollto" href="index.html">Home</a></li>
+          <li><a class="nav-linkcart" href="#"><i class="bi bi-cart"></i><span id="cart-count"></span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="mt-5">
+    <div class="container">
+      <h2>Your Cart</h2>
+      <div id="cart-items" class="row"></div>
+      <h4 class="mt-4">Total: <span id="cart-total" class="text-success">$0</span></h4>
+    </div>
+  </main>
+
+  <footer id="footer" class="mt-5">
+    <div class="container text-center">
+      <p>&copy; 2025 Minan Market. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    function updateCartDisplay() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const container = document.getElementById('cart-items');
+      const totalDisplay = document.getElementById('cart-total');
+      container.innerHTML = ''; // clear existing items
+
+      if (cart.length === 0) {
+        container.innerHTML = '<p>Your cart is empty.</p>';
+        totalDisplay.textContent = "$0";
+        return;
+      }
+
+      let total = 0;
+
+      cart.forEach(product => {
+        total += product.price * product.quantity;
+
+        const col = document.createElement('div');
+        col.className = 'col-md-4';
+        col.innerHTML = `
+          <div class="card mb-4">
+            <img src="${product.image}" class="card-img-top" alt="${product.name}">
+            <div class="card-body">
+              <h5 class="card-title">${product.name}</h5>
+              <p class="card-text">Price: $${product.price}</p>
+              <p class="card-text">Quantity: ${product.quantity}</p>
+            </div>
+          </div>
+        `;
+        container.appendChild(col);
+      });
+
+      totalDisplay.textContent = `$${total.toFixed(2)}.SDG`;
+    }
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart')) || [];
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cart-count').textContent = count > 0 ? `(${count})` : '';
+    }
+
+    // Initialize on page load
+    updateCartDisplay();
+    updateCartCount();
+  </script>
+
+</body>
+</html>
